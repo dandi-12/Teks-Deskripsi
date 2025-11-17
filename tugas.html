@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tugas - Teks Deskripsi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    
+    <div class="sticky-container">
+      <header>
+        <div class="top-left">
+          <div class="logo">TD</div>
+          <div>
+            <h1>Belajar Teks Deskripsi</h1>
+            <p class="lead">Materi SMA — Lengkap & Interaktif.</p>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div class="pill">Siap Ajar</div>
+          <div style="height:6px"></div>
+          <div class="muted" style="font-size:0.85rem">oleh Nada Salsabila</div>
+        </div>
+      </header>
+
+      <nav class="main-nav">
+        <a href="index.html">📖 Materi</a>
+        <a href="quiz.html">🧩 Kuis</a>
+        <a href="games.html">🎮 Permainan</a>
+        <a href="tugas.html" class="active">📝 Tugas</a>
+      </nav>
+    </div>
+
+    <main class="grid">
+      <section>
+        <article class="card reveal">
+            <h2>📝 Tugas Akhir</h2>
+            <p class="muted">Isi nama lengkap dan tulis paragraf deskripsimu di bawah ini.</p>
+            
+            <form id="task-form" onsubmit="handleAutoSend(event)">
+                
+                <div style="margin-bottom:12px;">
+                    <label style="font-weight:bold; font-size:0.9rem;">Nama Siswa:</label>
+                    <input type="text" id="student-name" name="nama" required 
+                           placeholder="Contoh: Budi Santoso" 
+                           style="width:100%; padding:10px; border-radius:8px; border:1px solid #eee; margin-top:5px;">
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label style="font-weight:bold; font-size:0.9rem;">Teks Deskripsi:</label>
+                    <textarea id="final-task" name="tugas" required 
+                              placeholder="Tulis paragrafmu di sini..." 
+                              style="margin-top:5px;"></textarea>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap">
+                  <button type="submit" id="btn-kirim" class="btn">
+                    🚀 Kirim Tugas (Otomatis)
+                  </button>
+                  
+                  <button type="button" class="btn btn-secondary" onclick="downloadTask()">
+                    💾 Simpan File
+                  </button>
+                </div>
+
+            </form>
+            
+            <p id="final-msg" class="muted" style="margin-top:12px; font-weight:bold;"></p>
+          </article>
+      </section>
+
+      <aside class="aside">
+        <div class="card reveal">
+            <h3>Tips Menulis</h3>
+            <ol>
+              <li>Mulai dengan pengenalan singkat.</li>
+              <li>Gunakan 2–3 detail spesifik.</li>
+              <li>Gunakan bahasa sederhana & kalimat aktif.</li>
+            </ol>
+          </div>
+      </aside>
+    </main>
+    
+    <footer>
+      <div class="card">
+        <strong>Selamat Mengerjakan! ✍️</strong>
+        <p class="muted">Semoga membantu proses belajar-mengajar.</p>
+        <span class="footnote">💥 Dibuat oleh Nada Salsabila 💥</span>
+      </div>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

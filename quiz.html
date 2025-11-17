@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kuis - Teks Deskripsi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    
+    <div class="sticky-container">
+      <header>
+        <div class="top-left">
+          <div class="logo">TD</div>
+          <div>
+            <h1>Belajar Teks Deskripsi</h1>
+            <p class="lead">Materi SMA — Lengkap & Interaktif.</p>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div class="pill">Siap Ajar</div>
+          <div style="height:6px"></div>
+          <div class="muted" style="font-size:0.85rem">oleh Nada Salsabila</div>
+        </div>
+      </header>
+
+      <nav class="main-nav">
+        <a href="index.html">📖 Materi</a>
+        <a href="quiz.html" class="active">🧩 Kuis</a>
+        <a href="games.html">🎮 Permainan</a>
+        <a href="tugas.html">📝 Tugas</a>
+      </nav>
+    </div>
+
+    <main class="grid">
+      <section>
+        <article id="quiz" class="card quiz reveal">
+          <h2>🧩 Kuis Interaktif (5 soal)</h2>
+          <div class="q">
+            <div><strong>1.</strong> Tujuan utama teks deskripsi adalah…</div>
+            <div class="answers">
+              <button onclick="handleAnswer(this,false)">a. Menceritakan pengalaman pribadi</button>
+              <button onclick="handleAnswer(this,false)">b. Menjelaskan langkah-langkah</button>
+              <button onclick="handleAnswer(this,true)">c. Menggambarkan suatu objek secara rinci</button>
+              <button onclick="handleAnswer(this,false)">d. Menyajikan data statistik</button>
+            </div>
+          </div>
+          <div class="q">
+            <div><strong>2.</strong> Ciri teks deskripsi yang paling menonjol adalah…</div>
+            <div class="answers">
+              <button onclick="handleAnswer(this,true)">a. Melibatkan pancaindra</button>
+              <button onclick="handleAnswer(this,false)">b. Berisi instruksi kerja</button>
+              <button onclick="handleAnswer(this,false)">c. Berisi data numerik</button>
+              <button onclick="handleAnswer(this,false)">d. Bersifat argumentatif</button>
+            </div>
+          </div>
+          <div class="q">
+            <div><strong>3.</strong> Struktur yang berisi pengenalan objek disebut…</div>
+            <div class="answers">
+              <button onclick="handleAnswer(this,true)">a. Identifikasi</button>
+              <button onclick="handleAnswer(this,false)">b. Deskripsi bagian</button>
+              <button onclick="handleAnswer(this,false)">c. Penutup</button>
+              <button onclick="handleAnswer(this,false)">d. Orientasi</button>
+            </div>
+          </div>
+          <div class="q">
+            <div><strong>4.</strong> "Wajahnya bersinar laksana rembulan". Kalimat tersebut menggunakan majas…</div>
+            <div class="answers">
+              <button onclick="handleAnswer(this,true)">a. Perbandingan (simile)</button>
+              <button onclick="handleAnswer(this,false)">b. Ironi</button>
+              <button onclick="handleAnswer(this,false)">c. Hiperbola</button>
+              <button onclick="handleAnswer(this,false)">d. Personifikasi</button>
+            </div>
+          </div>
+          <div class="q">
+            <div><strong>5.</strong> Kata "harum, lembut, merdu" termasuk dalam kategori…</div>
+            <div class="answers">
+              <button onclick="handleAnswer(this,true)">a. Kata sifat (adjektiva)</button>
+              <button onclick="handleAnswer(this,false)">b. Kata kerja (verba)</button>
+              <button onclick="handleAnswer(this,false)">c. Kata benda (nomina)</button>
+              <button onclick="handleAnswer(this,false)">d. Kata keterangan (adverbia)</button>
+            </div>
+          </div>
+          
+          <p id="quiz-result" class="muted" style="margin-top:8px"></p>
+          <button class="btn btn-secondary" onclick="resetQuiz()" style="margin-top:10px; display:none;" id="reset-quiz-btn">Ulangi Kuis</button>
+        </article>
+      </section>
+
+      <aside class="aside">
+        <div class="card reveal">
+            <h3>Tips Mengerjakan</h3>
+            <ul>
+              <li>Baca soal dengan teliti.</li>
+              <li>Ingat kembali ciri-ciri fisik objek.</li>
+              <li>Pahami penggunaan kata sifat.</li>
+            </ul>
+          </div>
+      </aside>
+    </main>
+    
+    <footer>
+      <div class="card">
+        <strong>Tetap Semangat! 🌟</strong>
+        <p class="muted">Semoga membantu proses belajar-mengajar.</p>
+        <span class="footnote">💥 Dibuat oleh Nada Salsabila 💥</span>
+      </div>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

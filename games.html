@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Permainan - Teks Deskripsi</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    
+    <div class="sticky-container">
+      <header>
+        <div class="top-left">
+          <div class="logo">TD</div>
+          <div>
+            <h1>Belajar Teks Deskripsi</h1>
+            <p class="lead">Materi SMA — Lengkap & Interaktif.</p>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div class="pill">Siap Ajar</div>
+          <div style="height:6px"></div>
+          <div class="muted" style="font-size:0.85rem">oleh Nada Salsabila</div>
+        </div>
+      </header>
+
+      <nav class="main-nav">
+        <a href="index.html">📖 Materi</a>
+        <a href="quiz.html">🧩 Kuis</a>
+        <a href="games.html" class="active">🎮 Permainan</a>
+        <a href="tugas.html">📝 Tugas</a>
+      </nav>
+    </div>
+
+    <main class="grid">
+      <section>
+        <article class="card reveal">
+            <h2>🎮 Mini Game: Susun Struktur</h2>
+            <p class="muted">Seret blok ke kotak kanan sesuai urutan yang benar (atas → bawah), lalu cek.</p>
+            <div class="drag-board">
+              <div class="drag-source" id="drag-source">
+                <div draggable="true" class="draggable" id="d1">Deskripsi Bagian</div>
+                <div draggable="true" class="draggable" id="d2">Penutup</div>
+                <div draggable="true" class="draggable" id="d3">Identifikasi</div>
+              </div>
+              <div style="width:320px">
+                <div id="drag-target" class="drag-target">
+                  <p class="muted">Letakkan di sini</p>
+                </div>
+                <div style="margin-top:10px; display:flex; gap:8px;">
+                  <button class="btn" onclick="checkOrder()">Cek Urutan</button>
+                  <button class="btn btn-secondary" onclick="resetDragGame()">Reset</button>
+                </div>
+                <p id="drag-message" class="muted" style="margin-top:8px"></p>
+              </div>
+            </div>
+        </article>
+
+        <article class="card reveal">
+            <h2>✍️ Latihan Menulis dari Model 3D</h2>
+            <p class="muted">Amati model 3D di bawah ini. Tulis satu paragraf singkat untuk mendeskripsikannya.</p>
+            <model-viewer src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" 
+                alt="Astronaut 3D" camera-controls auto-rotate ar shadow-intensity="1" autoplay animation-name="Idle">
+            </model-viewer>
+            <textarea id="task-3d" placeholder="Contoh: Seorang astronaut melayang di angkasa..." style="margin-top:12px;"></textarea>
+        </article>
+      </section>
+      
+      <aside class="aside">
+        <div class="card reveal">
+            <h3>Petunjuk Game</h3>
+            <ul>
+              <li>Urutkan dari pembuka sampai penutup.</li>
+              <li>Gunakan mouse untuk putar model 3D.</li>
+            </ul>
+          </div>
+      </aside>
+    </main>
+    
+    <footer>
+      <div class="card">
+        <strong>Belajar sambil bermain! 🎮</strong>
+        <p class="muted">Semoga membantu proses belajar-mengajar.</p>
+        <span class="footnote">💥 Dibuat oleh Nada Salsabila 💥</span>
+      </div>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

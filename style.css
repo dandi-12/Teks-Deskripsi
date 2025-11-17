@@ -1,0 +1,213 @@
+:root{
+  --bg1:#fff7ff; --card:#ffffff; --accent1:#d8b4ff; --accent2:#ffd6ea; --accent3:#cdeffd; --muted:#5f5f6a; --text:#14263b; --shadow: 0 12px 30px rgba(18,28,45,0.06); --green:#16a34a; --red:#ef4444; --purple:#7e22ce;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; background: linear-gradient(180deg, #fcf3ff 0%, #f4f7ff 100%); color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; line-height:1.55; scroll-behavior:smooth;}
+.wrap{max-width:1080px;margin:20px auto;padding:18px}
+/* --- GANTI BAGIAN HEADER DI CSS DENGAN INI --- */
+
+/* 1. Pembungkus Utama (Ini yang akan menempel/Sticky) */
+.sticky-container {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  
+  /* Efek Kaca (Glassmorphism) untuk satu blok penuh */
+  background: rgba(252, 243, 255, 0.90); 
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  
+  /* Margin Negatif (agar mentok ke atas dan samping) */
+  margin: -20px -18px 20px -18px;
+  
+  /* Padding untuk memberi ruang di dalam kaca */
+  padding: 15px 18px 5px 18px; 
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+/* 2. Header Judul (Reset agar tidak sticky sendiri) */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px; /* Jarak antara judul dan tombol menu */
+  
+  /* Reset properti sticky sebelumnya */
+  position: static; 
+  background: none;
+  backdrop-filter: none;
+  border: none;
+  padding: 0;
+  margin-top: 0;
+  border-radius: 0;
+}
+
+/* 3. Penyesuaian Menu agar pas di dalam kaca */
+.main-nav {
+  margin-bottom: 5px; /* Jarak bawah agar tidak terlalu mepet garis */
+  padding-bottom: 5px;
+}
+.top-left{display:flex;gap:12px;align-items:center}
+.logo{width:76px;height:76px;border-radius:16px; background:linear-gradient(135deg,var(--accent1),var(--accent2)); display:flex;align-items:center;justify-content:center;font-weight:800;color:#3b1652;font-size:1.25rem; box-shadow:var(--shadow); transform-origin:center; animation:logoPop .8s ease;}
+@keyframes logoPop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+h1{font-size:1.45rem;margin:0}
+p.lead{margin:4px 0 0;color:var(--muted);font-size:0.95rem}
+.pill{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--accent3),var(--accent2));font-weight:600;color:#1b2340}
+.grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr} .aside{display:none}}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden}
+h2{margin:0 0 8px 0}
+.muted{color:var(--muted);font-size:0.95rem}
+.info-row{display:flex;gap:12px;flex-wrap:wrap}
+.info-card{flex:1;min-width:160px;padding:12px;border-radius:12px;background:linear-gradient(180deg,#ffffff,#fff9fb);cursor:pointer;border:1px solid rgba(0,0,0,0.03);transition:transform .18s}
+.info-card:hover{transform:translateY(-6px)}
+.info-card strong{display:block}
+.info-card .more{display:none;color:var(--muted);margin-top:8px}
+.info-card.open .more{display:block}
+.example{display:grid;grid-template-columns:1fr 320px;gap:12px;align-items:start}
+.example img{width:100%;height:100%;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(18,28,45,0.06)}
+.tooltip{position:relative}
+.tooltip .tt{position:absolute;bottom:12px;left:12px;background:linear-gradient(90deg,#5b21b6cc,#ff4daacc);color:#fff;padding:6px 10px;border-radius:999px;font-size:0.85rem;opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s}
+.tooltip:hover .tt{opacity:1;transform:none}
+ul, ol{margin:8px 0 8px 18px;padding-left:18px;color:var(--muted)}
+.video-wrap{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden}
+.video-wrap iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+.quiz .q{margin-bottom:12px}
+.answers button{width:100%;display:block;padding:10px;border-radius:12px;border:1px solid #f0f0f0;background:#fff;margin:8px 0;text-align:left;cursor:pointer;transition:transform .12s, box-shadow .12s}
+.answers button:not(:disabled):hover{transform:translateX(6px);box-shadow:0 8px 20px rgba(18,28,45,0.06)}
+.answers button:disabled{cursor:not-allowed;opacity:0.7}
+.answers button.correct{border-color:var(--green);background:linear-gradient(90deg,#ecfdf5,#ffffff)}
+.answers button.wrong{border-color:var(--red);background:linear-gradient(90deg,#fff1f2,#fff)}
+.drag-board{display:flex;gap:12px;align-items:flex-start}
+.drag-source,.drag-target{flex:1;padding:12px;border-radius:12px;background:linear-gradient(180deg,#fff,#fffdf6);min-height:140px;border:1px dashed rgba(107,70,193,0.12)}
+.draggable{padding:10px;margin:10px 0;border-radius:10px;background:linear-gradient(90deg,#fff,#fbf6ff);border:1px solid rgba(107,70,193,0.12);cursor:grab}
+textarea{width:100%;min-height:140px;padding:12px;border-radius:12px;border:1px solid #eee;font-size:0.95rem;resize:vertical}
+.btn{display:inline-block;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#2b0e3a;cursor:pointer;border:none;box-shadow:0 6px 18px rgba(107,70,193,0.08);transition:transform .12s}
+.btn:hover{transform:translateY(-3px)}
+.btn-secondary{background:linear-gradient(90deg,#f5f3ff,#fff);color:var(--purple);box-shadow:none;border:1px solid #e9d5ff}
+footer{padding:18px;margin-top:10px;text-align:center;color:var(--muted);font-size:0.95rem}
+.footnote{display:block;margin-top:6px;font-weight:700;color:#4b0b68}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+.reveal.show{opacity:1;transform:none}
+/* New styles for interactive text analysis */
+.interactive-text p{line-height:1.8;}
+.interactive-text span{cursor:pointer; border-bottom:2px dashed var(--accent1); transition: background-color .2s;}
+.interactive-text span:hover{background-color: #f3e8ff;}
+#text-analysis-feedback{margin-top:12px; padding:10px; border-radius:8px; transition: background-color .3s; font-weight:500;}
+#text-analysis-feedback.correct{background-color:#e0fbe8; color:#14532d;}
+#text-analysis-feedback.wrong{background-color:#fee2e2; color:#991b1b;}
+/* New styles for 3D model viewer */
+model-viewer{width:100%;height:300px;border-radius:12px;background-color:#f8f9fa;}
+@media(max-width:520px){.logo{width:60px;height:60px;font-size:1rem} h1{font-size:1.15rem}}
+
+/* --- Tambahkan ini di bagian bawah style.css --- */
+
+/* Menu Navigasi */
+.main-nav {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  padding-bottom: 5px; /* untuk scrollbar jika di hp */
+}
+
+.main-nav a {
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--muted);
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(18, 28, 45, 0.04);
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.main-nav a:hover {
+  transform: translateY(-2px);
+  color: var(--purple);
+}
+
+.main-nav a.active {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #2b0e3a;
+  box-shadow: 0 6px 16px rgba(107, 70, 193, 0.15);
+}
+
+/* Mobile adjustment */
+@media(max-width: 600px) {
+  .main-nav a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+/* --- ANIMASI PEMBUKA (SPLASH SCREEN) --- */
+
+#welcome-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999; /* Pastikan di paling atas */
+  
+  /* Warna Background Gradasi Ungu */
+  background: linear-gradient(135deg, #e9d5ff, #cdeffd);
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* Animasi Layar Naik ke Atas (Durasi total 2.5 detik) */
+  /* delay 1.5s artinya animasi mulai setelah 1.5 detik */
+  animation: slideUp 0.8s ease-in-out 1.5s forwards;
+}
+
+.welcome-content {
+  text-align: center;
+  color: #3b1652;
+}
+
+.welcome-logo {
+  font-size: 3rem;
+  font-weight: 800;
+  background: #fff;
+  width: 100px;
+  height: 100px;
+  line-height: 100px;
+  border-radius: 24px;
+  margin: 0 auto 15px auto;
+  box-shadow: 0 10px 30px rgba(59, 22, 82, 0.15);
+  
+  /* Animasi Logo Muncul (Pop) */
+  animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Definisi Gerakan Animasi */
+
+/* 1. Logo Muncul membesar */
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 2. Layar Geser ke Atas & Hilang */
+@keyframes slideUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-100%); visibility: hidden; }
+}
+
+/* (Opsional) Penyesuaian Dark Mode untuk Splash Screen */
+body.dark-mode #welcome-screen {
+  background: linear-gradient(135deg, #16161a, #232136);
+}
+body.dark-mode .welcome-content { color: #fff; }
+body.dark-mode .welcome-logo { color: #16161a; }
