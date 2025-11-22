@@ -211,3 +211,122 @@ body.dark-mode #welcome-screen {
 }
 body.dark-mode .welcome-content { color: #fff; }
 body.dark-mode .welcome-logo { color: #16161a; }
+
+/* FLIPBOOK */
+.flipbook-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.flip-card {
+  background: transparent;
+  width: 180px;
+  height: 240px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flip .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flip-card-back {
+  background: #ffffff;
+  color: #333;
+  padding: 15px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  transform: rotateY(180deg);
+  border: 2px solid #e1e1e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FIX HALAMAN GAME DI HP */
+#game-container, 
+.game-container,
+canvas, 
+.game-area, 
+.game-wrapper {
+  max-width: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+canvas {
+  height: auto !important;
+}
+
+/* --- FIX OVERFLOW DI HALAMAN GAME KHUSUS UNTUK MOBILE --- */
+
+/* 1. Pastikan main content tidak pernah horizontal scroll secara paksa */
+main.grid {
+  /* Mencegah main grid (wrap) menyebabkan horizontal scroll yang tidak perlu */
+  overflow-x: hidden; 
+}
+
+/* 2. Pastikan area drag & drop tidak melebihi lebar container */
+.drag-board {
+  /* Mengatur ulang flexbox agar wrap jika terlalu sempit, 
+     atau menggunakan lebar penuh container-nya */
+  flex-direction: column; 
+  /* Memastikan elemen di dalamnya tidak memaksakan lebar di luar container */
+  min-width: 0; 
+  width: 100%;
+}
+
+/* 3. Menyesuaikan lebar elemen drag-target dan tombol di HP */
+.drag-board > div:nth-child(2) {
+  width: 100% !important; /* Memastikan kolom kanan mengambil lebar penuh di HP */
+  margin-top: 10px; /* Tambahkan sedikit jarak */
+}
+
+/* 4. Sesuaikan tampilan drag-target */
+#drag-target {
+  width: 100%;
+}
+
+/* Terapkan hanya pada ukuran layar kecil */
+@media(max-width: 600px) {
+  /* Terapkan perubahan flexbox untuk drag-board hanya di mobile */
+  .drag-board {
+    flex-direction: column;
+    align-items: stretch; /* Membuat item di dalamnya melebar penuh */
+    gap: 0;
+  }
+  
+  /* Atur lebar kolom sumber dan target */
+  .drag-source,
+  .drag-board > div:nth-child(2) {
+    width: 100%;
+    flex: none; /* Hilangkan flex agar width 100% dihormati */
+  }
+}

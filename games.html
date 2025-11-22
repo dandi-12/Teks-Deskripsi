@@ -66,6 +66,86 @@
             </model-viewer>
             <textarea id="task-3d" placeholder="Contoh: Seorang astronaut melayang di angkasa..." style="margin-top:12px;"></textarea>
         </article>
+        <article class="card reveal">
+  <h2>📘 Flipbook Deskripsi</h2>
+  <p class="muted">Klik tiap kartu untuk membacanya. Halaman depan berisi gambar, belakang berisi deskripsi.</p>
+
+  <div class="flipbook-container">
+
+    <!-- Halaman 1 -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="asset/pantai.jpg" alt="Pantai">
+        </div>
+        <div class="flip-card-back">
+          Pantai dengan pasir putih yang lembut, ombak tenang, dan angin laut yang membawa aroma asin.
+        </div>
+      </div>
+    </div>
+
+    <!-- Halaman 2 -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="asset/gunung.png" alt="Gunung">
+        </div>
+        <div class="flip-card-back">
+          Gunung menjulang tinggi dengan puncak yang diselimuti kabut, menciptakan suasana damai.
+        </div>
+      </div>
+    </div>
+
+    <!-- Halaman 3 -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="asset/pasar.jpg" alt="Pasar">
+        </div>
+        <div class="flip-card-back">
+          Pasar pagi yang ramai, penuh warna dari sayur-mayur segar, suara pedagang, dan aroma rempah.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<article class="card reveal">
+    <h2>🎯 Mini Game: Kelompokkan Kata Sifat</h2>
+    <p class="muted">Seret kata-kata ke kotak yang sesuai: **Kata Sifat (Adjective)** atau **Bukan Kata Sifat**.</p>
+    
+    <div class="drag-board" style="display:flex; gap:12px; flex-wrap:wrap;">
+        
+        <div class="drag-source" id="source-kata-sifat" style="flex:1; min-height:100px;">
+            <div draggable="true" class="draggable" id="adj1">Indah</div>
+            <div draggable="true" class="draggable" id="adj2">Berlari</div>
+            <div draggable="true" class="draggable" id="adj3">Sejuk</div>
+            <div draggable="true" class="draggable" id="adj4">Di sana</div>
+            <div draggable="true" class="draggable" id="adj5">Ramai</div>
+            <div draggable="true" class="draggable" id="adj6">Memasak</div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:12px; min-width:280px;">
+            <div id="target-adjective" class="drag-target" style="border-color:var(--green); background:linear-gradient(180deg,#ecfdf5,#fff); min-height:100px;">
+                <h4 style="margin:0 0 5px 0; color:var(--green)">Kata Sifat (Adjective)</h4>
+                <p class="muted" style="margin:0">Seret kata sifat ke sini</p>
+            </div>
+            
+            <div id="target-non-adjective" class="drag-target" style="border-color:var(--red); background:linear-gradient(180deg,#fff1f2,#fff); min-height:100px;">
+                <h4 style="margin:0 0 5px 0; color:var(--red)">Bukan Kata Sifat</h4>
+                <p class="muted" style="margin:0">Seret kata lain ke sini</p>
+            </div>
+        </div>
+    </div>
+    
+    <div style="margin-top:10px; display:flex; gap:8px;">
+        <button class="btn" onclick="checkAdjectiveSort()">Cek Hasil</button>
+        <button class="btn btn-secondary" onclick="resetAdjectiveSort()">Reset</button>
+    </div>
+    <p id="adjective-message" class="muted" style="margin-top:8px"></p>
+</article>
+
       </section>
       
       <aside class="aside">
@@ -78,14 +158,6 @@
           </div>
       </aside>
     </main>
-    
-    <footer>
-      <div class="card">
-        <strong>Belajar sambil bermain! 🎮</strong>
-        <p class="muted">Semoga membantu proses belajar-mengajar.</p>
-        <span class="footnote">💥 Dibuat oleh Nada Salsabila 💥</span>
-      </div>
-    </footer>
   </div>
   <script src="script.js"></script>
 </body>
