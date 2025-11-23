@@ -4,9 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Permainan - Teks Deskripsi</title>
+
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <div class="wrap">
     
@@ -16,9 +18,10 @@
           <div class="logo">TD</div>
           <div>
             <h1>Belajar Teks Deskripsi</h1>
-            <p class="lead">Materi SMA — Lengkap & Interaktif.</p>
+            <p class="lead">Materi SMA — Lengkap dan Interaktif</p>
           </div>
         </div>
+
         <div style="text-align:right">
           <div class="pill">Siap Ajar</div>
           <div style="height:6px"></div>
@@ -27,138 +30,154 @@
       </header>
 
       <nav class="main-nav">
-        <a href="index.html">📖 Materi</a>
-        <a href="quiz.html">🧩 Kuis</a>
-        <a href="games.html" class="active">🎮 Permainan</a>
-        <a href="tugas.html">📝 Tugas</a>
+        <a href="index.html">Materi</a>
+        <a href="quiz.html">Kuis</a>
+        <a href="games.html" class="active">Permainan</a>
+        <a href="tugas.html">Tugas</a>
       </nav>
     </div>
 
     <main class="grid">
       <section>
+
+        <!-- Game 1 -->
         <article class="card reveal">
-            <h2>🎮 Mini Game: Susun Struktur</h2>
-            <p class="muted">Seret blok ke kotak kanan sesuai urutan yang benar (atas → bawah), lalu cek.</p>
-            <div class="drag-board">
-              <div class="drag-source" id="drag-source">
-                <div draggable="true" class="draggable" id="d1">Deskripsi Bagian</div>
-                <div draggable="true" class="draggable" id="d2">Penutup</div>
-                <div draggable="true" class="draggable" id="d3">Identifikasi</div>
-              </div>
-              <div style="width:320px">
-                <div id="drag-target" class="drag-target">
-                  <p class="muted">Letakkan di sini</p>
-                </div>
-                <div style="margin-top:10px; display:flex; gap:8px;">
-                  <button class="btn" onclick="checkOrder()">Cek Urutan</button>
-                  <button class="btn btn-secondary" onclick="resetDragGame()">Reset</button>
-                </div>
-                <p id="drag-message" class="muted" style="margin-top:8px"></p>
-              </div>
+          <h2>Mini Game: Susun Struktur</h2>
+          <p class="muted">Seret blok ke kotak kanan sesuai urutan yang benar dari atas ke bawah.</p>
+
+          <div class="drag-board">
+            <div class="drag-source" id="drag-source">
+              <div draggable="true" class="draggable" id="d1">Deskripsi Bagian</div>
+              <div draggable="true" class="draggable" id="d2">Penutup</div>
+              <div draggable="true" class="draggable" id="d3">Identifikasi</div>
             </div>
+
+            <div style="width:320px">
+              <div id="drag-target" class="drag-target">
+                <p class="muted">Letakkan di sini</p>
+              </div>
+
+              <div class="action-row">
+                <button class="btn" onclick="checkOrder()">Cek Urutan</button>
+                <button class="btn btn-secondary" onclick="resetDragGame()">Reset</button>
+              </div>
+
+              <p id="drag-message" class="muted"></p>
+            </div>
+          </div>
         </article>
 
+        <!-- Game 2 -->
         <article class="card reveal">
-            <h2>✍️ Latihan Menulis dari Model 3D</h2>
-            <p class="muted">Amati model 3D di bawah ini. Tulis satu paragraf singkat untuk mendeskripsikannya.</p>
-            <model-viewer src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" 
-                alt="Astronaut 3D" camera-controls auto-rotate ar shadow-intensity="1" autoplay animation-name="Idle">
-            </model-viewer>
-            <textarea id="task-3d" placeholder="Contoh: Seorang astronaut melayang di angkasa..." style="margin-top:12px;"></textarea>
+          <h2>Latihan Menulis dari Model 3D</h2>
+          <p class="muted">Amati model 3D berikut, kemudian tulis satu paragraf deskripsi singkat.</p>
+
+          <model-viewer 
+              src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+              alt="Model Astronaut"
+              camera-controls auto-rotate shadow-intensity="1"
+              autoplay animation-name="Idle">
+          </model-viewer>
+
+          <textarea id="task-3d" placeholder="Tulis deskripsi Anda di sini..." style="margin-top:12px;"></textarea>
         </article>
+
+        <!-- Flipbook -->
         <article class="card reveal">
-  <h2>📘 Flipbook Deskripsi</h2>
-  <p class="muted">Klik tiap kartu untuk membacanya. Halaman depan berisi gambar, belakang berisi deskripsi.</p>
+          <h2>Flipbook Deskripsi</h2>
+          <p class="muted">Klik kartu untuk melihat deskripsi di bagian belakang.</p>
 
-  <div class="flipbook-container">
+          <div class="flipbook-container">
 
-    <!-- Halaman 1 -->
-    <div class="flip-card">
-      <div class="flip-card-inner">
-        <div class="flip-card-front">
-          <img src="asset/pantai.jpg" alt="Pantai">
-        </div>
-        <div class="flip-card-back">
-          Pantai dengan pasir putih yang lembut, ombak tenang, dan angin laut yang membawa aroma asin.
-        </div>
-      </div>
-    </div>
-
-    <!-- Halaman 2 -->
-    <div class="flip-card">
-      <div class="flip-card-inner">
-        <div class="flip-card-front">
-          <img src="asset/gunung.png" alt="Gunung">
-        </div>
-        <div class="flip-card-back">
-          Gunung menjulang tinggi dengan puncak yang diselimuti kabut, menciptakan suasana damai.
-        </div>
-      </div>
-    </div>
-
-    <!-- Halaman 3 -->
-    <div class="flip-card">
-      <div class="flip-card-inner">
-        <div class="flip-card-front">
-          <img src="asset/pasar.jpg" alt="Pasar">
-        </div>
-        <div class="flip-card-back">
-          Pasar pagi yang ramai, penuh warna dari sayur-mayur segar, suara pedagang, dan aroma rempah.
-        </div>
-      </div>
-    </div>
-
-  </div>
-</article>
-
-<article class="card reveal">
-    <h2>🎯 Mini Game: Kelompokkan Kata Sifat</h2>
-    <p class="muted">Seret kata-kata ke kotak yang sesuai: **Kata Sifat (Adjective)** atau **Bukan Kata Sifat**.</p>
-    
-    <div class="drag-board" style="display:flex; gap:12px; flex-wrap:wrap;">
-        
-        <div class="drag-source" id="source-kata-sifat" style="flex:1; min-height:100px;">
-            <div draggable="true" class="draggable" id="adj1">Indah</div>
-            <div draggable="true" class="draggable" id="adj2">Berlari</div>
-            <div draggable="true" class="draggable" id="adj3">Sejuk</div>
-            <div draggable="true" class="draggable" id="adj4">Di sana</div>
-            <div draggable="true" class="draggable" id="adj5">Ramai</div>
-            <div draggable="true" class="draggable" id="adj6">Memasak</div>
-        </div>
-
-        <div style="flex:1; display:flex; flex-direction:column; gap:12px; min-width:280px;">
-            <div id="target-adjective" class="drag-target" style="border-color:var(--green); background:linear-gradient(180deg,#ecfdf5,#fff); min-height:100px;">
-                <h4 style="margin:0 0 5px 0; color:var(--green)">Kata Sifat (Adjective)</h4>
-                <p class="muted" style="margin:0">Seret kata sifat ke sini</p>
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <img src="asset/pantai.jpg" alt="Pantai">
+                </div>
+                <div class="flip-card-back">
+                  Pantai dengan pasir putih lembut, ombak tenang, dan angin laut yang membawa aroma asin.
+                </div>
+              </div>
             </div>
-            
-            <div id="target-non-adjective" class="drag-target" style="border-color:var(--red); background:linear-gradient(180deg,#fff1f2,#fff); min-height:100px;">
-                <h4 style="margin:0 0 5px 0; color:var(--red)">Bukan Kata Sifat</h4>
-                <p class="muted" style="margin:0">Seret kata lain ke sini</p>
+
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <img src="asset/gunung.png" alt="Gunung">
+                </div>
+                <div class="flip-card-back">
+                  Gunung tinggi yang puncaknya diselimuti kabut sehingga menciptakan suasana tenang.
+                </div>
+              </div>
             </div>
-        </div>
-    </div>
-    
-    <div style="margin-top:10px; display:flex; gap:8px;">
-        <button class="btn" onclick="checkAdjectiveSort()">Cek Hasil</button>
-        <button class="btn btn-secondary" onclick="resetAdjectiveSort()">Reset</button>
-    </div>
-    <p id="adjective-message" class="muted" style="margin-top:8px"></p>
-</article>
+
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <img src="asset/pasar.jpg" alt="Pasar">
+                </div>
+                <div class="flip-card-back">
+                  Pasar pagi yang ramai, penuh warna dari sayuran segar, suara pedagang, dan aroma rempah.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- Game 3 -->
+        <article class="card reveal">
+          <h2>Mini Game: Kelompokkan Kata Sifat</h2>
+          <p class="muted">Seret kata ke kotak sesuai kategorinya.</p>
+
+          <div class="drag-board" style="display:flex; gap:12px; flex-wrap:wrap;">
+
+            <div class="drag-source" id="source-kata-sifat">
+              <div draggable="true" class="draggable" id="adj1">Indah</div>
+              <div draggable="true" class="draggable" id="adj2">Berlari</div>
+              <div draggable="true" class="draggable" id="adj3">Sejuk</div>
+              <div draggable="true" class="draggable" id="adj4">Di sana</div>
+              <div draggable="true" class="draggable" id="adj5">Ramai</div>
+              <div draggable="true" class="draggable" id="adj6">Memasak</div>
+            </div>
+
+            <div class="sort-targets">
+              <div id="target-adjective" class="drag-target adjective-box">
+                <h4>Kata Sifat</h4>
+                <p class="muted">Taruh kata sifat di sini</p>
+              </div>
+
+              <div id="target-non-adjective" class="drag-target nonadj-box">
+                <h4>Bukan Kata Sifat</h4>
+                <p class="muted">Taruh kata lainnya di sini</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="action-row">
+            <button class="btn" onclick="checkAdjectiveSort()">Cek Hasil</button>
+            <button class="btn btn-secondary" onclick="resetAdjectiveSort()">Reset</button>
+          </div>
+
+          <p id="adjective-message" class="muted"></p>
+        </article>
 
       </section>
-      
+
       <aside class="aside">
         <div class="card reveal">
-            <h3>Petunjuk Game</h3>
-            <ul>
-              <li>Urutkan dari pembuka sampai penutup.</li>
-              <li>Gunakan mouse untuk putar model 3D.</li>
-            </ul>
-          </div>
+          <h3>Petunjuk Game</h3>
+          <ul>
+            <li>Urutkan struktur dari pembuka ke penutup.</li>
+            <li>Gunakan mouse untuk memutar model 3D.</li>
+          </ul>
+        </div>
       </aside>
+
     </main>
   </div>
+
   <script src="script.js"></script>
 </body>
 </html>

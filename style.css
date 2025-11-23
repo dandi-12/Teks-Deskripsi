@@ -314,19 +314,60 @@ main.grid {
   width: 100%;
 }
 
-/* Terapkan hanya pada ukuran layar kecil */
 @media(max-width: 600px) {
-  /* Terapkan perubahan flexbox untuk drag-board hanya di mobile */
-  .drag-board {
-    flex-direction: column;
-    align-items: stretch; /* Membuat item di dalamnya melebar penuh */
-    gap: 0;
-  }
-  
-  /* Atur lebar kolom sumber dan target */
-  .drag-source,
-  .drag-board > div:nth-child(2) {
-    width: 100%;
-    flex: none; /* Hilangkan flex agar width 100% dihormati */
-  }
+    /* 1. Mengurangi Ukuran Logo */
+    .logo {
+        width: 50px; /* Dari 76px menjadi 50px */
+        height: 50px;
+        font-size: 1rem; /* Ukuran font logo juga lebih kecil */
+        border-radius: 10px; /* Sedikit lebih kecil */
+    }
+
+    /* 2. Mengurangi Ukuran Judul Utama */
+    h1 {
+        font-size: 1.1rem; /* Dari 1.45rem menjadi 1.1rem */
+        margin-top: 2px;
+    }
+
+    /* 3. Mengurangi Ukuran Subjudul */
+    p.lead {
+        font-size: 0.8rem; /* Dari 0.95rem menjadi 0.8rem */
+        margin-top: 2px;
+    }
+
+    /* 4. Mengurangi Padding di Sticky Container */
+    .sticky-container {
+        /* Mengurangi padding vertikal agar header lebih tipis */
+        padding: 10px 18px 5px 18px; 
+    }
+
+    /* 5. Mengatur Ulang Tata Letak di Header Kanan (Pill & Nama Penulis) */
+    header > div:last-child {
+        text-align: right;
+        /* Sembunyikan nama penulis/info tambahan yang tidak terlalu penting di layar kecil */
+        font-size: 0.75rem;
+        /* Jika ingin menyembunyikan
+        display: none; 
+        */
+    }
+    
+    .pill {
+        padding: 4px 8px; /* Pill 'Siap Ajar' lebih kecil */
+        font-size: 0.75rem;
+    }
+/* 6. Mengurangi Padding dan Margin di Main Nav */
+    .main-nav {
+        gap: 8px; /* Jarak antar tombol dikurangi */
+        margin-bottom: 10px; /* Jarak bawah navigasi dikurangi */
+    }
+
+    .main-nav a {
+        /* Menghilangkan `flex: 1` agar tombol tidak terlalu melebar
+           jika hanya ada sedikit tombol */
+        flex: 0 0 auto; 
+        text-align: center; 
+        padding: 8px 10px; /* Padding dikurangi */
+        font-size: 0.85rem; /* Ukuran font lebih kecil */
+        border-radius: 8px; /* Sudut lebih kecil */
+    }
 }
